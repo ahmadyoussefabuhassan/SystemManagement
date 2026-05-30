@@ -100,15 +100,4 @@ public object GetFilteredData(string deptTitle, string levelName, bool excludeCo
 }
 ```
 
-## 📸 Project Screenshots
-| Login Screen | Manager Dashboard |
-| :--- | :--- |
-| ![Login](https://via.placeholder.com/400x250?text=Login+Interface) | ![Dashboard](https://via.placeholder.com/400x250?text=Manager+Dashboard) |
 
-
-
-### ملاحظات:
-1. المخطط (Mermaid ERD) سيظهر بشكل رسومي جميل جداً مباشرة على GitHub.
-2. الكود يتضمن شرحاً تقنياً لكيفية استخدامك لـ **LINQ**، وهو أمر يبهر مدراء التوظيف.
-3. تأكد من تغيير `[Your Name]` في الأسفل لاسمك الحقيقي.
-4. الصور (Screenshots) وضعت لها روابط مؤقتة، يفضل أن ترفع صورك الحقيقية وتضع روابطها مكانها.
