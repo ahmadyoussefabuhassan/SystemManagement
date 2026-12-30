@@ -1,97 +1,103 @@
-# System Management — Desktop Task Manager
+# Enterprise Task Management System 🚀
 
-![C#](https://img.shields.io/badge/C%23-WinForms-239120?style=for-the-badge&logo=csharp)
-![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-512BD4?style=for-the-badge&logo=dotnet)
-![Database](https://img.shields.io/badge/Database-SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver)
+A high-performance C# desktop application built with **.NET Framework** and **SQL Server**. This system is designed to manage corporate workflows, allowing managers to assign tasks and employees to track and update their progress in real-time.
 
-A Windows Forms desktop application written in C# and targeting **.NET Framework 4.7.2**. The program starts with a login form and provides separate manager and employee screens for task and department workflows.
+## 📋 Key Features
 
-## 📌 Table of Contents
-- [Overview](#-overview)
-- [Features](#-features)
-- [Project Structure](#-project-structure)
-- [Technology Stack](#-technology-stack)
-- [Getting Started](#-getting-started)
-- [Configuration](#-configuration)
-- [Important Notes](#-important-notes)
+### 👤 Manager Portal
+* **Task Lifecycle Management:** Full CRUD operations for tasks (Create, Read, Update, Delete).
+* **Advanced Data Filtering:** Utilizes **LINQ** for instant in-memory filtering by Department, Priority (High/Medium/Low), and Status.
+* **Employee Oversight:** Real-time monitoring of all staff members and their active workloads.
+* **Department Administration:** Ability to scale the organization by adding and managing departments.
 
-## 🎯 Overview
+### 👥 Employee Portal
+* **Personalized Dashboard:** Secure view showing only tasks assigned to the authenticated user.
+* **Status Tracking:** Quick-action updates to mark tasks as "Completed," automatically logging server-side timestamps.
+* **Enterprise Profile:** View personal professional data and department affiliation.
 
-The application is organized around Windows Forms screens and data-access classes. The manager and employee screens provide different task-management workflows, while the Data folder contains classes for interacting with departments, employees and tasks.
+### 🔐 Core Security
+* **Role-Based Access Control (RBAC):** Automatic redirection to specific dashboards based on user role (Manager vs. Employee).
+* **Credential Recovery:** Integrated system for retrieving passwords via registered email.
 
-## ✨ Features
+## 🛠 Technical Stack
 
-| Module | Functionality |
-|---|---|
-| Authentication UI | Login form and account creation form. |
-| Manager | Manager dashboard and department management screen. |
-| Employee | Employee dashboard and profile-oriented workflow. |
-| Tasks | Task management form and task data-access class. |
-| Departments | Department screen and department data-access class. |
-| Account Recovery | Remember-password form. |
+* **Language:** C#
+* **Framework:** .NET Framework 4.7.2+
+* **Database:** Microsoft SQL Server
+* **Data Access Layer:** ADO.NET (SQL Client)
+* **Query Language:** LINQ (Language Integrated Query)
+* **Design Pattern:** Layered Architecture (UI -> Data Access -> Models)
 
-## 🗂️ Project Structure
+## 🏗 Database Schema (Mermaid ERD)
 
-| Path | Purpose |
-|---|---|
-| SystemManagement/Program.cs | Entry point; starts the Login form. |
-| SystemManagement/LogIn.cs | Login form logic. |
-| SystemManagement/CreateAccount.cs | Account creation form. |
-| SystemManagement/HomeManager.cs | Manager dashboard. |
-| SystemManagement/HomeEmployees.cs | Employee dashboard. |
-| SystemManagement/Department.cs | Department UI. |
-| SystemManagement/Takses.cs | Task UI (existing project spelling). |
-| SystemManagement/Data/Connection.cs | SQL Server connection wrapper. |
-| SystemManagement/Data/DepartmentData.cs | Department data operations. |
-| SystemManagement/Data/EmployeeData.cs | Employee data operations. |
-| SystemManagement/Data/TaksData.cs | Task data operations. |
+The system is powered by a relational schema optimized for referential integrity:
 
-## 🧰 Technology Stack
+```mermaid
+erDiagram
+    DEPRTMENT ||--o{ EMPLOYEES : "has many"
+    EMPLOYEES ||--o{ TAKSES : "is assigned"
+    
+    DEPRTMENT {
+        int ID PK
+        string TITLE
+    }
+    EMPLOYEES {
+        int ID PK
+        string FULLNAME
+        string EMAIL UK
+        string PASSWORD
+        string PHONE_NUMBER
+        bit ISMANEGER
+        int DEPRTMENTID FK
+    }
+    TAKSES {
+        int ID PK
+        string TAKS_TITLE
+        string TAKS_DESCRIPTION
+        string LEVELENAME
+        string STATUS
+        string NOTS
+        datetime CREATEDAT
+        datetime ENDTAKS
+        int EMPLOYEEID FK
+    }
+```
 
-| Category | Technology |
-|---|---|
-| Language | C# |
-| UI | Windows Forms |
-| Runtime | .NET Framework 4.7.2 |
-| Database | Microsoft SQL Server |
-| Data Access | ADO.NET / System.Data.SqlClient |
-| Querying | LINQ |
+## 🚀 Setup & Configuration
 
-## 🚀 Getting Started
+### 1. Database Initialization
+Run the following script in your **SQL Server Management Studio (SSMS)**:
 
-### Requirements
-- Windows
-- Visual Studio with .NET Framework 4.7.2 targeting pack
-- SQL Server and SQL Server Management Studio (SSMS)
+```sql
+CREATE DATABASE SYSTEM_MANAGEMENT;
+GO
+USE SYSTEM_MANAGEMENT;
+-- Create tables for Departments, Employees, and Tasks...
+```
 
-### 1. Clone
+### 2. Configure Connection String
+Update the `Connection.cs` file in the `/Data` directory with your local server name:
 
-~~~bash
-git clone https://github.com/ahmadyoussefabuhassan/SystemManagement.git
-cd SystemManagement
-~~~
+```csharp
+string Connectionstring = "Server=YOUR_SERVER_NAME; Database=SYSTEM_MANAGEMENT; Integrated Security=True;";
+```
 
-### 2. Configure SQL Server
+### 3. Implementation Highlight (LINQ Filtering)
+The system uses **LINQ to DataRow** to provide a seamless filtering experience:
 
-The checked-in connection class currently contains a placeholder server name. Update the local connection value in SystemManagement/Data/Connection.cs to point to your SQL Server instance and the database expected by the application.
+```csharp
+public object GetFilteredData(string deptTitle, string levelName, bool excludeCompleted)
+{
+    var query = dataTable.AsEnumerable();
+    if (deptTitle != "All")
+        query = query.Where(r => r.Field<string>("TITLE") == deptTitle);
+    
+    return query.Select(r => new {
+        ID = r.Field<int>("ID"),
+        Task = r.Field<string>("TAKS_TITLE"),
+        Status = r.Field<string>("STATUS")
+    }).ToList();
+}
+```
 
-### 3. Open and Run
 
-1. Open SystemManagement.sln in Visual Studio.
-2. Restore any required references.
-3. Build the solution.
-4. Set SystemManagement as the startup project and run it.
-
-## ⚙️ Configuration
-
-The app uses a SQL Server connection string in the Data layer. Do not commit personal server names, SQL passwords or production connection information.
-
-## ⚠️ Important Notes
-
-- This is a Windows desktop project using the legacy .NET Framework 4.7.2 target.
-- The repository does not currently document a complete database creation script at its root. Confirm the expected schema before attempting a fresh setup.
-- Review password storage and account-recovery flows before using the project with real accounts.
-
----
-
-**Maintainer:** Ahmad Youssef Abu Hassan
