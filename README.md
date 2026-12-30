@@ -1,47 +1,97 @@
 # System Management — Desktop Task Manager
 
-SystemManagement is a Windows Forms desktop application written in C# and targeting **.NET Framework 4.7.2**. It starts at the login form and contains manager and employee screens backed by SQL Server.
+![C#](https://img.shields.io/badge/C%23-WinForms-239120?style=for-the-badge&logo=csharp)
+![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-512BD4?style=for-the-badge&logo=dotnet)
+![Database](https://img.shields.io/badge/Database-SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver)
 
-## What it does
-- Provides account creation and login forms.
-- Provides manager and employee home screens.
-- Includes department, employee and task data-access classes.
-- Includes task and department management forms and a remember-password workflow.
+A Windows Forms desktop application written in C# and targeting **.NET Framework 4.7.2**. The program starts with a login form and provides separate manager and employee screens for task and department workflows.
 
-## Project structure
-- **Forms:** Login, CreateAccount, HomeManager, HomeEmployees, Department, Takses and RememberPassword.
-- **Data:** Connection, DepartmentData, EmployeeData and TaksData.
-- **Model:** EmployeeModel and related form models.
-- **Entry point:** Program.cs starts the LogIn form.
+## 📌 Table of Contents
+- [Overview](#-overview)
+- [Features](#-features)
+- [Project Structure](#-project-structure)
+- [Technology Stack](#-technology-stack)
+- [Getting Started](#-getting-started)
+- [Configuration](#-configuration)
+- [Important Notes](#-important-notes)
 
-## Technology
-- C#, Windows Forms
-- .NET Framework 4.7.2
-- SQL Server
-- ADO.NET / System.Data.SqlClient
-- LINQ
+## 🎯 Overview
 
-## Run locally
+The application is organized around Windows Forms screens and data-access classes. The manager and employee screens provide different task-management workflows, while the Data folder contains classes for interacting with departments, employees and tasks.
+
+## ✨ Features
+
+| Module | Functionality |
+|---|---|
+| Authentication UI | Login form and account creation form. |
+| Manager | Manager dashboard and department management screen. |
+| Employee | Employee dashboard and profile-oriented workflow. |
+| Tasks | Task management form and task data-access class. |
+| Departments | Department screen and department data-access class. |
+| Account Recovery | Remember-password form. |
+
+## 🗂️ Project Structure
+
+| Path | Purpose |
+|---|---|
+| SystemManagement/Program.cs | Entry point; starts the Login form. |
+| SystemManagement/LogIn.cs | Login form logic. |
+| SystemManagement/CreateAccount.cs | Account creation form. |
+| SystemManagement/HomeManager.cs | Manager dashboard. |
+| SystemManagement/HomeEmployees.cs | Employee dashboard. |
+| SystemManagement/Department.cs | Department UI. |
+| SystemManagement/Takses.cs | Task UI (existing project spelling). |
+| SystemManagement/Data/Connection.cs | SQL Server connection wrapper. |
+| SystemManagement/Data/DepartmentData.cs | Department data operations. |
+| SystemManagement/Data/EmployeeData.cs | Employee data operations. |
+| SystemManagement/Data/TaksData.cs | Task data operations. |
+
+## 🧰 Technology Stack
+
+| Category | Technology |
+|---|---|
+| Language | C# |
+| UI | Windows Forms |
+| Runtime | .NET Framework 4.7.2 |
+| Database | Microsoft SQL Server |
+| Data Access | ADO.NET / System.Data.SqlClient |
+| Querying | LINQ |
+
+## 🚀 Getting Started
+
 ### Requirements
 - Windows
-- Visual Studio with .NET Framework 4.7.2 developer/targeting pack
+- Visual Studio with .NET Framework 4.7.2 targeting pack
 - SQL Server and SQL Server Management Studio (SSMS)
 
-### Steps
-1. Clone:
-   ```bash
-   git clone https://github.com/ahmadyoussefabuhassan/SystemManagement.git
-   cd SystemManagement
-   ```
-2. Create or restore the SQL Server database expected by the application. The repository's current connection class points to a placeholder server name, so update the local connection string in SystemManagement/Data/Connection.cs before running.
-3. Open SystemManagement.sln in Visual Studio.
-4. Build the solution and run the SystemManagement project.
+### 1. Clone
 
-## Important
-- The committed connection string contains a placeholder, not a ready-to-use SQL Server instance.
-- Review password storage and authentication implementation before using this project with real accounts.
-- The project targets the legacy .NET Framework 4.7.2 and is intended for Windows.
+~~~bash
+git clone https://github.com/ahmadyoussefabuhassan/SystemManagement.git
+cd SystemManagement
+~~~
+
+### 2. Configure SQL Server
+
+The checked-in connection class currently contains a placeholder server name. Update the local connection value in SystemManagement/Data/Connection.cs to point to your SQL Server instance and the database expected by the application.
+
+### 3. Open and Run
+
+1. Open SystemManagement.sln in Visual Studio.
+2. Restore any required references.
+3. Build the solution.
+4. Set SystemManagement as the startup project and run it.
+
+## ⚙️ Configuration
+
+The app uses a SQL Server connection string in the Data layer. Do not commit personal server names, SQL passwords or production connection information.
+
+## ⚠️ Important Notes
+
+- This is a Windows desktop project using the legacy .NET Framework 4.7.2 target.
+- The repository does not currently document a complete database creation script at its root. Confirm the expected schema before attempting a fresh setup.
+- Review password storage and account-recovery flows before using the project with real accounts.
 
 ---
 
-Maintainer: Ahmad Youssef Abu Hassan.
+**Maintainer:** Ahmad Youssef Abu Hassan
