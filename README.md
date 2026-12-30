@@ -1,103 +1,46 @@
-# Enterprise Task Management System 🚀
+# Enterprise Task Management System
 
-A high-performance C# desktop application built with **.NET Framework** and **SQL Server**. This system is designed to manage corporate workflows, allowing managers to assign tasks and employees to track and update their progress in real-time.
+A C# desktop application built with .NET Framework and SQL Server to support task assignment and progress tracking across manager and employee workflows.
 
-## 📋 Key Features
+## Features
+### Manager Portal
+- Create, view, update, and delete tasks.
+- Filter tasks by department, priority, and status using LINQ.
+- Review employee workloads.
+- Manage departments.
 
-### 👤 Manager Portal
-* **Task Lifecycle Management:** Full CRUD operations for tasks (Create, Read, Update, Delete).
-* **Advanced Data Filtering:** Utilizes **LINQ** for instant in-memory filtering by Department, Priority (High/Medium/Low), and Status.
-* **Employee Oversight:** Real-time monitoring of all staff members and their active workloads.
-* **Department Administration:** Ability to scale the organization by adding and managing departments.
+### Employee Portal
+- View tasks assigned to the signed-in employee.
+- Update task status, including marking tasks as completed.
+- View profile and department information.
 
-### 👥 Employee Portal
-* **Personalized Dashboard:** Secure view showing only tasks assigned to the authenticated user.
-* **Status Tracking:** Quick-action updates to mark tasks as "Completed," automatically logging server-side timestamps.
-* **Enterprise Profile:** View personal professional data and department affiliation.
+### Access and Account Workflows
+- Role-based access for Manager and Employee roles.
+- Password-recovery workflow using the registered email address.
 
-### 🔐 Core Security
-* **Role-Based Access Control (RBAC):** Automatic redirection to specific dashboards based on user role (Manager vs. Employee).
-* **Credential Recovery:** Integrated system for retrieving passwords via registered email.
+## Technology Stack
+- C#
+- .NET Framework 4.7.2+
+- Windows desktop UI
+- Microsoft SQL Server
+- ADO.NET / SQL Client
+- LINQ
+- Layered structure: UI, data access, and models
 
-## 🛠 Technical Stack
+## Database Overview
+The documented schema includes departments, employees, and tasks, with department-to-employee and employee-to-task relationships.
 
-* **Language:** C#
-* **Framework:** .NET Framework 4.7.2+
-* **Database:** Microsoft SQL Server
-* **Data Access Layer:** ADO.NET (SQL Client)
-* **Query Language:** LINQ (Language Integrated Query)
-* **Design Pattern:** Layered Architecture (UI -> Data Access -> Models)
+## Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ahmadyoussefabuhassan/SystemManagement.git
+   ```
+2. Run the database setup script in SQL Server Management Studio (SSMS), or create the documented database and tables using the provided project scripts.
+3. Update the local server name and database in `Data/Connection.cs`.
+4. Open the solution in Visual Studio, build it, and run the application.
 
-## 🏗 Database Schema (Mermaid ERD)
+## Security Note
+The existing documentation describes a password field in the employee schema. Ensure passwords are stored using an appropriate password-hashing mechanism, never as plaintext. Keep local connection details and credentials out of source control.
 
-The system is powered by a relational schema optimized for referential integrity:
-
-```mermaid
-erDiagram
-    DEPRTMENT ||--o{ EMPLOYEES : "has many"
-    EMPLOYEES ||--o{ TAKSES : "is assigned"
-    
-    DEPRTMENT {
-        int ID PK
-        string TITLE
-    }
-    EMPLOYEES {
-        int ID PK
-        string FULLNAME
-        string EMAIL UK
-        string PASSWORD
-        string PHONE_NUMBER
-        bit ISMANEGER
-        int DEPRTMENTID FK
-    }
-    TAKSES {
-        int ID PK
-        string TAKS_TITLE
-        string TAKS_DESCRIPTION
-        string LEVELENAME
-        string STATUS
-        string NOTS
-        datetime CREATEDAT
-        datetime ENDTAKS
-        int EMPLOYEEID FK
-    }
-```
-
-## 🚀 Setup & Configuration
-
-### 1. Database Initialization
-Run the following script in your **SQL Server Management Studio (SSMS)**:
-
-```sql
-CREATE DATABASE SYSTEM_MANAGEMENT;
-GO
-USE SYSTEM_MANAGEMENT;
--- Create tables for Departments, Employees, and Tasks...
-```
-
-### 2. Configure Connection String
-Update the `Connection.cs` file in the `/Data` directory with your local server name:
-
-```csharp
-string Connectionstring = "Server=YOUR_SERVER_NAME; Database=SYSTEM_MANAGEMENT; Integrated Security=True;";
-```
-
-### 3. Implementation Highlight (LINQ Filtering)
-The system uses **LINQ to DataRow** to provide a seamless filtering experience:
-
-```csharp
-public object GetFilteredData(string deptTitle, string levelName, bool excludeCompleted)
-{
-    var query = dataTable.AsEnumerable();
-    if (deptTitle != "All")
-        query = query.Where(r => r.Field<string>("TITLE") == deptTitle);
-    
-    return query.Select(r => new {
-        ID = r.Field<int>("ID"),
-        Task = r.Field<string>("TAKS_TITLE"),
-        Status = r.Field<string>("STATUS")
-    }).ToList();
-}
-```
-
-
+---
+Author: Ahmad Youssef Abu Hassan.
